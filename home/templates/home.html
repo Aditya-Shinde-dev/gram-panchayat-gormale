@@ -1,0 +1,297 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ग्रामपंचायत गोरमाळे</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- Website Header -->
+    <header class="main-header">
+
+        <div class="header-content">
+            <h1>ग्रामपंचायत गोरमाळे</h1>
+            <p>ता. बार्शी, जि. सोलापूर, महाराष्ट्र</p>
+        </div>
+
+    </header>
+
+    <!-- Navigation Menu -->
+    
+<nav class="main-nav">
+    <a href="/">मुख्यपृष्ठ</a>
+    <a href="#about">आमच्याबद्दल</a>
+    <a href="#administration">पदाधिकारी</a>
+    <a href="#gallery">फोटो गॅलरी</a>
+    <a href="#schemes">शासकीय योजना</a>
+    <a href="#development">विकासकामे</a>
+    <a href="#notices">सूचना</a>
+    <a href="#contact">संपर्क</a>
+</nav>
+
+
+
+   <!-- Notice Bar -->
+    <div class="notice-bar">
+    <span class="notice-title">महत्त्वाच्या सूचना</span>
+    <marquee>
+        ग्रामपंचायत गोरमाळेच्या अधिकृत संकेतस्थळावर आपले स्वागत आहे.
+    </marquee>
+    </div>
+
+
+  <!-- Welcome Banner -->
+   <section class="welcome-banner">
+
+    <h2>ग्रामपंचायत गोरमाळे</h2>
+
+    <h3>आपले हार्दिक स्वागत आहे!</h3>
+
+    <p>
+        गावाचा विकास आणि नागरिकांना उत्तम सुविधा
+        देण्यासाठी ग्रामपंचायत सदैव कार्यरत आहे.
+    </p>
+
+  </section>
+
+<!-- About Gram Panchayat -->
+
+<section class="about-section" id="about">
+
+    <h2>आमच्या ग्रामपंचायतीबद्दल</h2>
+
+    <p>
+        ग्रामपंचायत गोरमाळे ही ता. बार्शी,
+        जि. सोलापूर, महाराष्ट्र येथील स्थानिक
+        स्वराज्य संस्था आहे.
+    </p>
+
+    <p>
+        गावातील नागरिकांना मूलभूत सुविधा उपलब्ध करून देणे,
+        स्वच्छता राखणे आणि गावाचा सर्वांगीण विकास करणे
+        हे ग्रामपंचायतीचे प्रमुख उद्दिष्ट आहे.
+    </p>
+
+</section>
+
+<!-- Administration Section -->
+
+<section class="admin-section" id="administration">
+
+    <h2>ग्रामपंचायत प्रशासन</h2>
+
+    <div class="admin-card">
+
+        <h3>प्रशासक</h3>
+
+        <p>
+            ग्रामपंचायत गोरमाळेचा कारभार सध्या
+            प्रशासक यांच्या मार्फत पाहिला जात आहे.
+        </p>
+
+        <p>
+            प्रशासकांची अधिकृत माहिती लवकरच उपलब्ध होईल.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Photo Gallery -->
+
+<section class="gallery-section" id="gallery">
+
+    <h2>फोटो गॅलरी</h2>
+
+    <div class="gallery-container">
+
+        <div class="gallery-card">
+           <img src="{% static 'css/images/gram-panchayat.webp.jpeg' %}" alt="ग्रामपंचायत गोरमाळे">
+            <h3>गोरमाळे गाव</h3>
+        </div>
+
+        <div class="gallery-card">
+            <img src="{% static 'css/images/gram-panchayat.webp.jpeg' %}" alt="ग्रामपंचायत गोरमाळे">
+            <h3>ग्रामपंचायत कार्यालय</h3>
+        </div>
+
+        <div class="gallery-card">
+            <img src="{% static 'images/village-road.jpg' %}" alt="गावातील रस्ते">
+            <h3>गावातील रस्ते</h3>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Government Schemes -->
+<section class="scheme-section" id="schemes">
+    <h2>शासकीय योजना</h2>
+
+    <div class="scheme-container">
+        {% for scheme in schemes %}
+            <div class="scheme-card">
+                <h3>{{ scheme.title }}</h3>
+                <p>{{ scheme.description }}</p>
+            </div>
+        {% empty %}
+            <p>सध्या कोणत्याही शासकीय योजनेची माहिती उपलब्ध नाही.</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+
+<!-- Village Development Works -->
+<section class="development-section" id="development">
+    <h2>गावातील विकासकामे</h2>
+
+    <div class="development-container">
+
+        <div class="development-card">
+            <h3>रस्ते विकास</h3>
+            <p>गावातील रस्ते आणि अंतर्गत मार्गांच्या विकासाची माहिती.</p>
+        </div>
+
+        <div class="development-card">
+            <h3>पाणीपुरवठा</h3>
+            <p>गावातील पाणीपुरवठा सुविधांबाबत माहिती.</p>
+        </div>
+
+        <div class="development-card">
+            <h3>स्वच्छता</h3>
+            <p>गावातील स्वच्छता आणि सार्वजनिक आरोग्यविषयक उपक्रम.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Important Notices -->
+<section class="notice-section" id="notices">
+    <h2>महत्त्वाच्या सूचना</h2>
+
+    <div class="notice-container">
+        {% for notice in notices %}
+            <div class="notice-card">
+                <span>सूचना</span>
+                <h3>{{ notice.title }}</h3>
+                <p>{{ notice.description }}</p>
+            </div>
+        {% empty %}
+            <p>सध्या कोणतीही नवीन सूचना उपलब्ध नाही.</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <h2>संपर्क साधा</h2>
+
+    <div class="contact-container">
+
+        <div class="contact-card">
+            <h3>ग्रामपंचायत गोरमाळे</h3>
+            <p><strong>गाव:</strong> गोरमाळे</p>
+            <p><strong>तालुका:</strong> बार्शी</p>
+            <p><strong>जिल्हा:</strong> सोलापूर</p>
+            <p><strong>पत्ता:</strong> जिल्हा परिषद शाळेजवळ, बस स्थानकासमोर, पांगरी–गोरमाळे रोड.</p>
+            <p><strong>पिनकोड:</strong> 413404</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>कार्यालयीन संपर्क</h3>
+            <p>अधिकृत फोन नंबर आणि ई-मेल माहिती लवकरच उपलब्ध केली जाईल.</p>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<!-- Information Cards -->
+
+<section class="info-section">
+
+    <h2>महत्त्वाची माहिती</h2>
+
+    <div class="info-container">
+
+        <div class="info-card">
+            <h3>ग्रामपंचायतीबद्दल</h3>
+            <p>ग्रामपंचायतीची माहिती आणि इतिहास.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>पदाधिकारी</h3>
+            <p>ग्रामपंचायत प्रशासनाची माहिती.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>शासकीय योजना</h3>
+            <p>नागरिकांसाठी उपलब्ध शासकीय योजना.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>विकासकामे</h3>
+            <p>गावातील विकासकामांची माहिती.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>महत्त्वाच्या सूचना</h3>
+            <p>ग्रामपंचायतीच्या नवीन सूचना.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>संपर्क</h3>
+            <p>ग्रामपंचायतीशी संपर्क साधा.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Google Map Section -->
+<section class="map-section">
+    <h2>गोरमाळे गावाचे स्थान</h2>
+
+    <div class="map-container">
+       <iframe
+    src="https://www.google.com/maps?q=18.23647,75.86301&z=14&output=embed"
+    width="100%"
+    height="350"
+    style="border:0;"
+    allowfullscreen=""
+    loading="lazy">
+</iframe>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="main-footer">
+
+    <h3>ग्रामपंचायत गोरमाळे</h3>
+
+    <p>ता. बार्शी, जि. सोलापूर, महाराष्ट्र - 413404</p>
+
+    <p>गावाचा विकास आणि नागरिकांची सेवा हेच आमचे ध्येय.</p>
+
+    <div class="footer-bottom">
+        <p>© 2026 ग्रामपंचायत गोरमाळे. सर्व हक्क राखीव.</p>
+    </div>
+
+</footer>
+
+
+
+
+</body>
+</html>
